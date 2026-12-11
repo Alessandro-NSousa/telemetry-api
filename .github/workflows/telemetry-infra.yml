@@ -47,5 +47,6 @@ jobs:
       - name: Trigger Render deploy for ${{ matrix.image }}
         env:
           HOOK: ${{ secrets[matrix.hook] }}
+          IMAGE: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/telemetry-${{ matrix.image }}:${{ github.sha }}
         run: |
-          curl -fsS "${HOOK}&imgURL=docker.io/${{ secrets.DOCKERHUB_USERNAME }}/telemetry-${{ matrix.image }}:${{ github.sha }}"
+          curl -fsS --get --data-urlencode "imgURL=${IMAGE}" "${HOOK}"
