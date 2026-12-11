@@ -30,6 +30,13 @@ services:
       - prometheus
     restart: unless-stopped
 
+  postgres-exporter:
+    image: nullpdev/telemetry-postgres-exporter:latest
+    container_name: telemetry-postgres-exporter
+    environment:
+      - DATA_SOURCE_NAME=${EXPORTER_DB_URL}
+    restart: unless-stopped
+
 volumes:
   prom_data:
   grafana_data:
