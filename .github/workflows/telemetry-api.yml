@@ -5,15 +5,16 @@ on:
     branches: [main]
     paths:
       - 'src/**'
-      - 'build.gradle'
-      - 'settings.gradle'
-      - 'gradle/**'
+      - 'pom.xml'
+      - '.mvn/**'
+      - 'mvnw'
       - 'Dockerfile'
       - '.github/workflows/telemetry-api.yml'
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -23,21 +24,21 @@ jobs:
         with:
           java-version: 25
           distribution: temurin
-          cache: gradle
+          cache: maven
 
-      - name: Grant execute permission for gradle wrapper
-        run: chmod +x gradlew
+      - name: Grant execute permission for maven wrapper
+        run: chmod +x mvnw
 
-      - name: Build application with Gradle
-        run: ./gradlew clean build -x test
+      - name: Build application with Maven
+        run: ./mvnw -B clean package -DskipTests
 
-      - name: Login in to DockerHub
+      - name: Login to DockerHub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: set up Docker Buildx
+      - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
       - name: Build and push API image
@@ -54,5 +55,5 @@ jobs:
       - name: Trigger Render deploy
         env:
           HOOK: ${{ secrets.RENDER_HOOK_API }}
-          run: |
-            curl -fsS "${HOOK}&imgURL=docker.io/${{ secrets.DOCKER_USERNAME }}/telemetry-api:${{ github.sha }}"
+        run: |
+          curl -fsS "${HOOK}&imgURL=docker.io/${{ secrets.DOCKER_USERNAME }}/telemetry-api:${{ github.sha }}"
