@@ -23,14 +23,14 @@ public class TelemetryController {
 
     @PostMapping
     public ResponseEntity<Void> receiveTelemetry(@RequestBody TelemetryPayload payload) {
-        log.info("Received telemetry data agent for hostname");
+        log.info("Recebidos dados de telemetria do agente para o hostname");
         telemetryService.processTelemetry(payload);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @GetMapping
     public ResponseEntity<List<Telemetry>> findAllTelemetry() {
-        log.info("Received request to fetch telemetry records");
+        log.info("Recebida solicitação para buscar registros de telemetria");
         List<Telemetry> telemetryList = telemetryService.getLatestTelemetry();
         return ResponseEntity.ok(telemetryList);
     }
