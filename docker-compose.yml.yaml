@@ -1,6 +1,6 @@
 services:
   api:
-    image: nullpdev/telemetry-api:latest
+    image: allessandro31/telemetry-api:latest
     container_name: telemetry-api
     ports:
       - "8080:8080"
@@ -11,14 +11,14 @@ services:
     restart: unless-stopped
 
   prometheus:
-    image: nullpdev/telemetry-prometheus:latest
+    image: allessandro31/telemetry-prometheus:latest
     container_name: telemetry-prometheus
     volumes:
       - prom_data:/prometheus
     restart: unless-stopped
 
   grafana:
-    image: nullpdev/telemetry-grafana:latest
+    image: allessandro31/telemetry-grafana:latest
     container_name: telemetry-grafana
     ports:
       - "80:3000"
