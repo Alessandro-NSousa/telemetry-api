@@ -44,7 +44,7 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
 
-      - name: Trigger Render deploy for ${{ matrix.image }}
+      - name: Trigger Render deploy ${{ matrix.image }}
         env:
           HOOK: ${{ secrets[matrix.hook] }}
           IMAGE: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/telemetry-${{ matrix.image }}:${{ github.sha }}
